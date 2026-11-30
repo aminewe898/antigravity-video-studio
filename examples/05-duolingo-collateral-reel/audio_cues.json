@@ -1,0 +1,43 @@
+{
+  "duration_ms": 20800,
+  "loudness": {
+    "lufs": -12.5,
+    "tp": -1.2,
+    "lra_target": 7.5
+  },
+  "buses": {
+    "music_acts": [
+      {
+        "path": "c:/Users/amine/Downloads/skiedn/video-studio/duolingo_lock/audio/spy_groove_20s.wav",
+        "start_ms": 0,
+        "end_ms": 20800,
+        "gain": 0.40
+      }
+    ],
+    "score_drops": [
+      { "start_ms": 9350, "end_ms": 11500, "fade_out_ms": 160, "fade_in_ms": 340, "reason": "11:59 PM Deploying Collateral deadpan shock drop" }
+    ],
+    "room_tone": {
+      "enabled": true,
+      "level_db": -54.0
+    },
+    "foley": [
+      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/duolingo/audio/hook_pop.wav", "at_ms": 180, "gain": 0.46 },
+      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/duolingo/audio/wipe_whoosh.wav", "at_ms": 2600, "gain": 0.40 },
+      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/duolingo/audio/wipe_whoosh.wav", "at_ms": 5200, "gain": 0.38 },
+      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/duolingo/audio/pop_c5.wav", "at_ms": 5800, "gain": 0.46 },
+      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/duolingo/audio/pop_e5.wav", "at_ms": 6550, "gain": 0.46 },
+      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/duolingo/audio/pop_g5.wav", "at_ms": 7300, "gain": 0.48 },
+      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/braun_doc/audio/sub_drop.wav", "at_ms": 8050, "gain": 0.54 },
+      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/braun_doc/audio/sub_drop.wav", "at_ms": 9400, "gain": 0.56 },
+      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/duolingo/audio/pop_g5.wav", "at_ms": 10050, "gain": 0.56, "vary_pitch": false },
+      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/duolingo/audio/btn_tap.wav", "at_ms": 10900, "gain": 0.56, "vary_pitch": false },
+      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/duolingo/audio/wipe_whoosh.wav", "at_ms": 10940, "gain": 0.34, "vary_pitch": false },
+      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/braun_doc/audio/magic_chime.wav", "at_ms": 11730, "gain": 0.62, "vary_pitch": false },
+      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/duolingo/audio/pop_c5.wav", "at_ms": 13450, "gain": 0.46 },
+      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/duolingo/audio/pop_e5.wav", "at_ms": 14780, "gain": 0.46 },
+      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/duolingo/audio/pop_g5.wav", "at_ms": 16120, "gain": 0.48 },
+      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/duolingo/audio/outro_chime.wav", "at_ms": 17450, "gain": 0.54 }
+    ]
+  }
+}

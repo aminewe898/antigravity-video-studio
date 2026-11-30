@@ -1,0 +1,37 @@
+{
+  "project_id": "phone_titanium_ad",
+  "duration_ms": 12000,
+  "delivery_profile": "youtube_doc",
+  "loudness": { "lufs": -14.0, "tp": -1.0, "lra_min": 4.0, "lra_target": 8.0 },
+  "buses": {
+    "voice": null,
+    "music_acts": [
+      {
+        "path": "c:/Users/amine/Downloads/skiedn/video-studio/sketchfab_test/audio/openverse_audio/c14c7353-1688-42.mp3",
+        "start_ms": 0,
+        "end_ms": 12000,
+        "gain": 0.30
+      }
+    ],
+    "room_tone": { "enabled": true, "level_db": -46.0 },
+    "ambience": [],
+    "score_drops": [
+      {
+        "beat_id": "HERO_REVEAL_DROP",
+        "start_ms": 7450,
+        "end_ms": 8150,
+        "fade_out_ms": 260,
+        "fade_in_ms": 500,
+        "drop_ambience": true
+      }
+    ],
+    "foley": [
+      { "beat_id": "P1_CLICK", "sfx": "titanium_click", "at_ms": 380, "gain": 0.45, "vary_pitch": true },
+      { "beat_id": "P2_JCUT", "sfx": "lens_whoosh", "at_ms": 3620, "gain": 0.56, "vary_pitch": true },
+      { "beat_id": "P2_SHUTTER", "sfx": "titanium_click", "at_ms": 5400, "gain": 0.42, "vary_pitch": true },
+      { "beat_id": "P3_DROP", "sfx": "levitate_sink", "at_ms": 7480, "gain": 0.65, "vary_pitch": false },
+      { "beat_id": "P3_HERO", "sfx": "hero_rumble", "at_ms": 7880, "gain": 0.62, "vary_pitch": false },
+      { "beat_id": "P3_CHIME", "sfx": "reveal_bell", "at_ms": 8050, "gain": 0.46, "vary_pitch": false }
+    ]
+  }
+}

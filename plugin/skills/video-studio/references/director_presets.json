@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.2",
+  "defaults": {
+    "fps": 30,
+    "sample_rate_hz": 48000,
+    "landscape_px": [1920, 1080],
+    "portrait_px": [1080, 1920],
+    "landscape_gate_mm": 36,
+    "portrait_gate_mm": 24
+  },
+  "tone_limits": {
+    "warm_black_hex": "#120D0A",
+    "charcoal_hex": "#161311",
+    "paper_hex": "#F1E9DC",
+    "body_text_hex": "#E8E2D6",
+    "text_cap_hex": "#D0D6DE",
+    "accent_amber_hex": "#F2B544",
+    "tungsten_hex": "#D96B27",
+    "highlighter_hex": "#F2C94C",
+    "shadow_floor_rgb": [12, 20],
+    "highlight_ceiling_rgb": [240, 248]
+  },
+  "safe_zones_9x16_px": {
+    "universal_critical_copy": { "x": [144, 756], "y": [312, 1224] },
+    "universal_live_area": { "x": [60, 900], "y": [250, 1440] },
+    "caption_baseline_y": [1050, 1160]
+  },
+  "springs": {
+    "settle": { "mass": 1.0, "damping": 200, "stiffness": 100, "overshoot_pct": 0 },
+    "softPop": { "mass": 0.8, "damping": 14, "stiffness": 180, "overshoot_pct": 5 },
+    "snap": { "mass": 0.6, "damping": 20, "stiffness": 400, "overshoot_pct": 3 },
+    "heavy": { "mass": 2.0, "damping": 30, "stiffness": 80, "overshoot_pct": 1 },
+    "phraseLabel": { "mass": 1.0, "damping": 26, "stiffness": 170, "overshootClamping": true },
+    "wordPulse": { "mass": 0.7, "damping": 25, "stiffness": 220, "overshootClamping": true }
+  },
+  "easings": {
+    "expoOut": [0.16, 1.0, 0.3, 1.0],
+    "quintOut": [0.22, 1.0, 0.36, 1.0],
+    "cubicInOut": [0.65, 0.0, 0.35, 1.0],
+    "sineInOut": [0.37, 0.0, 0.63, 1.0],
+    "quadIn": [0.11, 0.0, 0.5, 0.0],
+    "toeIn": [0.7, 0.0, 0.84, 0.0]
+  },
+  "camera_archetypes": {
+    "robot_spline": { "fn": "add_continuous_tour", "lineage": ["MKBHD", "Apple"], "lens_mm": 50, "f_stop": 5.6, "shutter_deg": 180, "fill_ratio": 0.55, "intent": "repeatable_product_reveal" },
+    "rush_and_settle": { "fn": "add_whip_match_cut", "lineage": ["MKBHD", "Schiffer"], "lens_mm": 40, "f_stop": 4.5, "shutter_deg": 240, "fill_ratio": 0.52, "intent": "impact_arrival" },
+    "dolly_zoom": { "fn": "add_dolly_zoom_vertigo", "lineage": ["Hitchcock", "Fern"], "lens_mm": [35, 70], "f_stop": 4.0, "shutter_deg": 180, "fill_ratio": 0.42, "intent": "realization_tension" },
+    "rack_focus": { "fn": "add_static_rack_focus", "lineage": ["Fincher", "Villeneuve"], "lens_mm": 85, "f_stop": 2.0, "shutter_deg": 180, "fill_ratio": 0.42, "intent": "transfer_attention" },
+    "silhouette_sweep": { "fn": "add_light_sweep_tableau", "lineage": ["Deakins", "Apple"], "lens_mm": 45, "f_stop": 4.5, "shutter_deg": 180, "fill_ratio": 0.45, "intent": "anticipation_sculpt" },
+    "overhead_twist": { "fn": "add_top_down_twist", "lineage": ["Fincher", "Villeneuve"], "lens_mm": 35, "f_stop": 8.0, "shutter_deg": 144, "fill_ratio": 0.58, "intent": "reorient_geometry" },
+    "pendulum_parallax": { "fn": "add_pendulum_parallax", "lineage": ["Fern", "Fincher"], "lens_mm": 45, "f_stop": 4.0, "shutter_deg": 180, "fill_ratio": 0.46, "intent": "spatial_depth" },
+    "probe_skim": { "fn": "add_continuous_tour", "lineage": ["Laowa Probe", "Apple"], "lens_mm": 24, "f_stop": 14.0, "shutter_deg": 180, "fill_ratio": 0.72, "intent": "inside_mechanism" },
+    "monumental_push": { "fn": "add_choreographed_shot", "lineage": ["Villeneuve"], "lens_mm": 35, "f_stop": 5.6, "shutter_deg": 180, "fill_ratio": 0.16, "intent": "awe_dread" },
+    "locked_tableau": { "fn": "add_static_rack_focus", "lineage": ["Every Frame a Painting", "Fincher"], "lens_mm": 50, "f_stop": 5.6, "shutter_deg": 180, "fill_ratio": 0.35, "intent": "unbroken_proof" }
+  },
+  "transition_recipes": {
+    "velocity_match": { "speed_ratio": [0.85, 1.15], "max_angle_deg": 15, "eye_trace_max_w": 0.12 },
+    "warm_dip": { "down_f30": 7, "hold_f30": 2, "up_f30": 8, "hex": "#120D0A", "keep_room_tone": true },
+    "j_cut": { "voice_lead_ms": [200, 450], "ambience_lead_ms": [500, 1500] },
+    "l_cut": { "voice_tail_ms": [250, 600], "ambience_tail_ms": [500, 1500] },
+    "match_action": { "cut_before_contact_f30": 1, "overlap_f30": [1, 3] },
+    "whip_pan_match": { "blur_each_side_f30": [4, 6], "shutter_deg": 270, "sfx": "whoosh_peak_on_cut" }
+  },
+  "lighting_setups": {
+    "desk_practical": { "key_k": 2800, "fill_k": 5600, "ratio": 4, "intent": "fern_human_workbench" },
+    "dusk_silhouette": { "sky_k": 6500, "horizon_k": 3200, "bg_over_subject_stops": 3.0, "intent": "deakins_silhouette" },
+    "ochre_interior": { "key_k": 3000, "spill_k": 4300, "ratio": 8, "intent": "fincher_uneasy" },
+    "apple_product_sculpt": { "key_k": 5200, "rim_k": 3400, "ratio": 4, "floor_roughness": [0.55, 0.78], "intent": "read_titanium_and_glass" },
+    "monumental_room": { "volume_density": 0.02, "anisotropy": 0.55, "wall_delta_stops": 3.0, "intent": "villeneuve_scale" }
+  },
+  "silence_patterns": {
+    "score_drop": { "mute_buses": ["MUSIC", "AMBIENCE"], "keep_buses": ["VOICE", "ROOM_TONE"], "room_tone_dbfs": -47.0, "fade_out_ms": 80, "return_ms": 280, "min_dip_lu": 8.0 },
+    "silence_before_impact": { "mute_buses": ["VOICE", "MUSIC", "ROOM_TONE", "FOLEY", "AMBIENCE"], "fade_out_ms": 10, "hold_ms": 400 },
+    "silence_after_revelation": { "mute_buses": ["VOICE", "MUSIC", "ROOM_TONE", "FOLEY", "AMBIENCE"], "fade_out_ms": 10, "hold_ms": [800, 1400], "room_return_ms": 120 }
+  },
+  "delivery_profiles": {
+    "youtube_doc": { "lufs": -14.0, "tp": -1.0, "lra_target": 9.0, "lra_min": 5.0, "linear_loudnorm": true },
+    "ig_reel": { "lufs": -13.5, "tp": -1.0, "lra_target": 6.0, "lra_min": 3.5, "linear_loudnorm": true },
+    "cinema_archive": { "lufs": -16.0, "tp": -1.5, "lra_target": 11.0, "lra_min": 6.0, "linear_loudnorm": true }
+  }
+}
