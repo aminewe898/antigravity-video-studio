@@ -13,7 +13,7 @@ description: >-
 
 ## 1. One-Shot v2 Pipeline & Tool Map
 
-Scripts root: `C:\Users\amine\.gemini\config\plugins\video-studio\skills\video-studio\scripts\`
+Scripts root: `~/.gemini/config/plugins/video-studio/skills/video-studio/scripts/`
 
 | Stage | Tool / Script | Responsibility |
 | :--- | :--- | :--- |

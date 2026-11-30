@@ -46,6 +46,18 @@ def render_audio_master(cues_path: Path, out_wav: Path, sfx_dir: Path | None = N
     loud = cues.get("loudness", {"lufs": -14.0, "tp": -1.0, "lra_target": 8.0})
     buses = cues["buses"]
 
+    # Relative paths in the cues file are resolved against its own folder
+    def resolve(ref: str | None) -> str | None:
+        if ref and not Path(ref).exists() and (cues_path.parent / ref).exists():
+            return str(cues_path.parent / ref)
+        return ref
+
+    buses["voice"] = resolve(buses.get("voice"))
+    for item in buses.get("music_acts", []) + buses.get("ambience", []):
+        item["path"] = resolve(item.get("path"))
+    for event in buses.get("foley", []):
+        event["sfx"] = resolve(event["sfx"])
+
     inputs: list[str] = []
     lines: list[str] = []
     mix_labels: list[str] = []
@@ -235,23 +247,23 @@ def render_audio_master(cues_path: Path, out_wav: Path, sfx_dir: Path | None = N
     m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", p1.stderr, re.S)
     if m:
         stats = json.loads(m.group(0))
+        # loudnorm silently switches to dynamic mode if the target LRA is below the source LRA
+        lra = min(50.0, max(lra, float(stats["input_lra"]) + 0.1))
         ln_filter = (
             f"loudnorm=I={lufs}:TP={tp}:LRA={lra}:linear=true:"
             f"measured_I={stats['input_i']}:measured_LRA={stats['input_lra']}:"
             f"measured_TP={stats['input_tp']}:measured_thresh={stats['input_thresh']}:"
             f"offset={stats['target_offset']}"
         )
-        mode_tag = "2-pass linear"
     else:
         ln_filter = f"loudnorm=I={lufs}:TP={tp}:LRA={lra}"
-        mode_tag = "1-pass fallback"
 
     # Pass 2: Apply linear gain preserving exact Score Drop silence dynamics
     p2 = subprocess.run(
         [
-            "ffmpeg", "-y", "-v", "warning",
+            "ffmpeg", "-y", "-hide_banner", "-nostats",
             "-i", str(premaster_wav),
-            "-af", ln_filter,
+            "-af", f"{ln_filter}:print_format=json",
             "-ar", "48000", "-ac", "2", "-c:a", "pcm_s24le",
             str(out_wav),
         ],
@@ -259,6 +271,15 @@ def render_audio_master(cues_path: Path, out_wav: Path, sfx_dir: Path | None = N
     )
     if p2.returncode != 0:
         raise RuntimeError(f"FFmpeg 2-pass loudnorm failed:\n{p2.stderr}")
+    # Report the mode FFmpeg actually used (a true-peak limit can still force dynamic mode)
+    used = re.search(r'"normalization_type"\s*:\s*"(\w+)"', p2.stderr)
+    mode = used.group(1) if used else "unknown"
+    mode_tag = f"{'2-pass' if m else '1-pass fallback'} {mode}"
+    if mode != "linear":
+        print(
+            "[audio_director WARN] loudnorm did not run in linear mode; Score Drop dynamics may be altered.",
+            file=sys.stderr,
+        )
     try:
         premaster_wav.unlink()
     except OSError:

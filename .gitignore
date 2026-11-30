@@ -7,3 +7,6 @@ node_modules/
 Thumbs.db
 *.premaster.wav
 *.graph.txt
+
+# Local upload copy of the reel (drag into the GitHub editor or LinkedIn)
+showcase/duolingo_reel/duolingo_reel_web_upload.mp4

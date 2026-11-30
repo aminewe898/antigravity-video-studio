@@ -13,6 +13,7 @@ TITANIUM (Flagship Phone Commercial) — Built with Video Studio v2:
 import argparse
 import math
 import subprocess
+import os
 import sys
 import time
 from pathlib import Path
@@ -20,14 +21,18 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
-SCRIPTS_DIR = Path(r"C:\Users\amine\.gemini\config\plugins\video-studio\skills\video-studio\scripts")
+SCRIPTS_DIR = Path(__file__).resolve().parents[2] / "plugin" / "skills" / "video-studio" / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import blender_assets as ba
 import cinema_camera as cc
 
-GLB_PATH = Path(r"c:\Users\amine\Downloads\skiedn\video-studio\phone_ad\assets\sketchfab_model\98895eae0d5c421dbc7fc834a61b947a\98895eae0d5c421dbc7fc834a61b947a.glb")
+# Download the model first (see CREDITS.md), or set PHONE_GLB_PATH to your copy.
+GLB_PATH = Path(
+    os.environ.get("PHONE_GLB_PATH")
+    or Path(__file__).resolve().parent / "assets" / "98895eae0d5c421dbc7fc834a61b947a.glb"
+)
 
 
 def clear_scene():

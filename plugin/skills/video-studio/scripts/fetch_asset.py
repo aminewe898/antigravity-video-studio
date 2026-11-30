@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-USER_AGENT = "AntigravityVideoStudio/2.0 (https://github.com/google; contact: local-tool)"
+USER_AGENT = "AntigravityVideoStudio/2.0 (local video tool)"
 DEFAULT_CACHE = os.path.join(os.path.expanduser("~"), "video-studio-assets")
 
 
@@ -26,10 +26,15 @@ def strip_html(text: str) -> str:
 
 
 def is_commercial_license(lic: str) -> bool:
-    l = (lic or "").lower()
-    if any(bad in l for bad in ("nc", "non-commercial", "noncommercial", "fair use", "copyrighted")):
+    """True only for licenses that allow commercial use AND derivatives (video edits are derivatives)."""
+    l = re.sub(r"[\s_/-]+", " ", (lic or "").lower()).strip()
+    if re.search(r"\b(nc|nd|non ?commercial|no ?deriv\w*|fair use|copyrighted|all rights reserved)\b", l):
         return False
-    return any(ok in l for ok in ("cc0", "cc-by", "cc by", "public domain", "pd", "pdm", "gfdl", "mit"))
+    if l in ("by", "by sa"):  # Openverse short codes
+        return True
+    return bool(
+        re.search(r"\b(cc0|cc by|cc attribution|public ?domain|pd|pdm|gfdl|mit|licenses by)\b", l)
+    )
 
 
 def http_get_json(url: str) -> dict:
@@ -40,16 +45,24 @@ def http_get_json(url: str) -> dict:
 
 def download_file(url: str, dest_path: str) -> str:
     os.makedirs(os.path.dirname(dest_path), exist_ok=True)
-    if os.path.exists(dest_path) and os.path.getsize(dest_path) > 0:
-        print(f"[cache] {dest_path}")
-        return dest_path
+    # Reuse a cached file only if it came from this URL, so attribution always matches the file
+    source_path = dest_path + ".source"
+    if os.path.exists(dest_path) and os.path.getsize(dest_path) > 0 and os.path.exists(source_path):
+        with open(source_path, "r", encoding="utf-8") as f:
+            if f.read() == url:
+                print(f"[cache] {dest_path}")
+                return dest_path
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=60) as resp, open(dest_path, "wb") as f:
+    part_path = dest_path + ".part"
+    with urllib.request.urlopen(req, timeout=60) as resp, open(part_path, "wb") as f:
         while True:
             chunk = resp.read(65536)
             if not chunk:
                 break
             f.write(chunk)
+    os.replace(part_path, dest_path)
+    with open(source_path, "w", encoding="utf-8") as f:
+        f.write(url)
     print(f"[saved] {dest_path}")
     return dest_path
 
@@ -345,6 +358,7 @@ def sketchfab_download(uid: str, out_root: str):
     dl_block = info.get("glb") or info.get("gltf")
     if not dl_block or "url" not in dl_block:
         sys.exit(f"No glb/gltf download URL returned for Sketchfab model {uid}")
+    model = http_get_json(f"https://api.sketchfab.com/v3/models/{uid}")
     out_dir = os.path.join(out_root, "sketchfab_model", uid)
     os.makedirs(out_dir, exist_ok=True)
     is_glb = "glb" in info and info["glb"]
@@ -361,6 +375,9 @@ def sketchfab_download(uid: str, out_root: str):
             "source": "Sketchfab",
             "id": uid,
             "url": f"https://sketchfab.com/3d-models/{uid}",
+            "title": model.get("name"),
+            "creator": (model.get("user") or {}).get("displayName"),
+            "license": (model.get("license") or {}).get("label"),
             "files": extracted,
         },
     )

@@ -18,7 +18,7 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
-SCRIPTS_DIR = Path(r"C:\Users\amine\.gemini\config\plugins\video-studio\skills\video-studio\scripts")
+SCRIPTS_DIR = Path(__file__).resolve().parents[2] / "plugin" / "skills" / "video-studio" / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 

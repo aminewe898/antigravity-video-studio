@@ -6,10 +6,10 @@
     "lra_target": 8.0
   },
   "buses": {
-    "voice": "c:/Users/amine/Downloads/skiedn/video-studio/apollo13/audio/voiceover.mp3",
+    "voice": "assets/apollo13/audio/voiceover.mp3",
     "music_acts": [
       {
-        "path": "c:/Users/amine/Downloads/skiedn/video-studio/apollo13/audio/score_deep_ambient.ogg",
+        "path": "assets/apollo13/audio/score_deep_ambient.ogg",
         "start_ms": 0,
         "end_ms": 388000,
         "gain": 0.16
@@ -27,12 +27,12 @@
       "level_db": -52.0
     },
     "foley": [
-      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/braun_doc/audio/sub_drop.wav", "at_ms": 29500, "gain": 0.11 },
-      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/aether_2099/audio/hero_rumble.wav", "at_ms": 325800, "gain": 0.09 },
-      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/ad/audio/watch_tick.wav", "at_ms": 339730, "gain": 0.07, "vary_pitch": false },
-      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/ad/audio/watch_tick.wav", "at_ms": 343720, "gain": 0.07, "vary_pitch": false },
-      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/ad/audio/watch_tick.wav", "at_ms": 347720, "gain": 0.08, "vary_pitch": false },
-      { "sfx": "c:/Users/amine/Downloads/skiedn/video-studio/ad/audio/watch_tick.wav", "at_ms": 353890, "gain": 0.08, "vary_pitch": false }
+      { "sfx": "assets/braun_doc/audio/sub_drop.wav", "at_ms": 29500, "gain": 0.11 },
+      { "sfx": "assets/aether_2099/audio/hero_rumble.wav", "at_ms": 325800, "gain": 0.09 },
+      { "sfx": "assets/ad/audio/watch_tick.wav", "at_ms": 339730, "gain": 0.07, "vary_pitch": false },
+      { "sfx": "assets/ad/audio/watch_tick.wav", "at_ms": 343720, "gain": 0.07, "vary_pitch": false },
+      { "sfx": "assets/ad/audio/watch_tick.wav", "at_ms": 347720, "gain": 0.08, "vary_pitch": false },
+      { "sfx": "assets/ad/audio/watch_tick.wav", "at_ms": 353890, "gain": 0.08, "vary_pitch": false }
     ]
   }
 }

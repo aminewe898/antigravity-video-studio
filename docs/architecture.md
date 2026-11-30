@@ -39,7 +39,7 @@ flowchart TD
 
 ## 2. Installed Global Plugin Tree
 
-Location: `C:\Users\amine\.gemini\config\plugins\video-studio\`
+Location: `~/.gemini/config/plugins/video-studio/`
 
 ```text
 video-studio/
