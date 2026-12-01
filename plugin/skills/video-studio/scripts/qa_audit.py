@@ -139,8 +139,64 @@ def analyze_motion_and_holds(video: Path, duration: float, qa_spec: dict | None,
     return issues, intentional_ok, motion_spikes
 
 
+def make_transition_strip(video: Path, duration: float, out_path: Path, max_cuts: int = 8) -> int:
+    """Detect major scene cuts and render a 3-frame [t-0.12s | t | t+0.15s] filmstrip per cut."""
+    import re
+    from PIL import Image, ImageDraw
+    proc = subprocess.run(
+        [
+            "ffmpeg", "-hide_banner", "-i", str(video),
+            "-vf", "select='gt(scene,0.10)',showinfo", "-f", "null", "-",
+        ],
+        capture_output=True, text=True,
+    )
+    times = [float(m) for m in re.findall(r"pts_time:([0-9.]+)", proc.stderr)]
+    # Deduplicate cuts within 0.8s
+    cuts: list[float] = []
+    for t in times:
+        if t < 0.3 or t > duration - 0.3:
+            continue
+        if not cuts or (t - cuts[-1]) > 0.8:
+            cuts.append(t)
+        if len(cuts) >= max_cuts:
+            break
+    if not cuts:
+        # Fallback to evenly spaced transition checkpoints across the video
+        step = max(2.0, duration / 6.0)
+        cuts = [round(step * i, 2) for i in range(1, 6) if step * i < duration - 0.3]
+    if not cuts:
+        return 0
+
+    tmp_dir = out_path.parent / "_trans_tmp"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    tw, th = 420, 236
+    sheet = Image.new("RGB", (tw * 3, th * len(cuts)), (12, 14, 18))
+    draw = ImageDraw.Draw(sheet)
+
+    for row, ct in enumerate(cuts):
+        offsets = [max(0.0, ct - 0.12), ct, min(duration - 0.05, ct + 0.15)]
+        labels = [f"{ct-0.12:.2f}s (PRE)", f"{ct:.2f}s (CUT)", f"{ct+0.15:.2f}s (POST)"]
+        for col, (ts, lbl) in enumerate(zip(offsets, labels)):
+            fp = tmp_dir / f"c{row}_{col}.png"
+            subprocess.run([
+                "ffmpeg", "-y", "-v", "error", "-ss", f"{ts:.3f}", "-i", str(video),
+                "-frames:v", "1", "-vf", f"scale={tw}:{th}:force_original_aspect_ratio=decrease,pad={tw}:{th}:(ow-iw)/2:(oh-ih)/2:color=0c0e12",
+                str(fp),
+            ], check=False)
+            if fp.exists():
+                im = Image.open(fp).convert("RGB")
+                sheet.paste(im, (col * tw, row * th))
+            draw.rectangle([col * tw + 6, row * th + 6, col * tw + 150, row * th + 28], fill=(0, 0, 0))
+            draw.text((col * tw + 12, row * th + 10), lbl, fill=(245, 180, 65))
+    sheet.save(out_path, optimize=True)
+    for f in tmp_dir.glob("*.png"):
+        f.unlink(missing_ok=True)
+    tmp_dir.rmdir()
+    return len(cuts)
+
+
 def main():
-    p = argparse.ArgumentParser(description="Closed-loop Craft, Motion & Retention QA Auditor (Video Studio v2.1).")
+    p = argparse.ArgumentParser(description="Closed-loop Craft, Motion & Retention QA Auditor (Video Studio v3.0).")
     p.add_argument("--video", required=True, help="Final rendered MP4")
     p.add_argument("--spec", default=None, help="Optional compiled qa_spec.json")
     p.add_argument("--out-dir", required=True, help="QA output directory")
@@ -165,6 +221,7 @@ def main():
     sample_fps = 2 if is_short else 1
 
     cols, rows = make_adaptive_contact_sheet(video, duration, out_dir / "contact_sheet.png")
+    trans_count = make_transition_strip(video, duration, out_dir / "transition_strip.png")
     dead_issues, intentional_ok, motion_spikes = analyze_motion_and_holds(video, duration, qa_spec, sample_fps)
 
     feedback = {
@@ -179,6 +236,8 @@ def main():
         "qa_sample_fps": sample_fps,
         "contact_sheet": str((out_dir / "contact_sheet.png").resolve()),
         "contact_sheet_grid": f"{cols}x{rows}",
+        "transition_strip": str((out_dir / "transition_strip.png").resolve()) if trans_count else None,
+        "transitions_sampled": trans_count,
         "intentional_holds_respected": intentional_ok,
         "motion_spikes": motion_spikes,
         "issues": dead_issues,
@@ -188,9 +247,11 @@ def main():
     fb_path = out_dir / "qa_feedback.json"
     fb_path.write_text(json.dumps(feedback, indent=2), encoding="utf-8")
 
-    print(f"=== VIDEO STUDIO v2.1 CRAFT QA ({feedback['status']}) [sample={sample_fps}fps] ===")
+    print(f"=== VIDEO STUDIO v3.0 CRAFT QA ({feedback['status']}) [sample={sample_fps}fps] ===")
     print(f"Stream        : {w}x{h} @ {feedback['fps']} fps, {feedback['pix_fmt']} ({feedback['duration_sec']}s)")
     print(f"Contact Sheet : {feedback['contact_sheet']} ({cols}x{rows})")
+    if trans_count:
+        print(f"Transitions   : {feedback['transition_strip']} ({trans_count} cuts)")
     if intentional_ok:
         print(f"Intentional   : {len(intentional_ok)} deliberate hold(s) respected")
     for iss in dead_issues:
