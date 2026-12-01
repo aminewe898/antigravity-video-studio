@@ -1,0 +1,37 @@
+{
+  "pack_id": "render_lab_specimen",
+  "description": "High-contrast warm paper & ink render-lab specimen sheet with a single orange measurement marker (<=3% area). Alternates dark inspection stage and warm paper stock.",
+  "value_key_sequence": ["dark", "light", "dark", "light", "dark", "dark"],
+  "palette": {
+    "ink": "#151512",
+    "paper": "#E8E3D7",
+    "reversed": "#F5F1E8",
+    "rule": "#858982",
+    "marker": "#E65A2F",
+    "surface_dark": "#1E1E1A"
+  },
+  "accent_hex": "#E65A2F",
+  "accent_max_pct": 3.0,
+  "allow_rgba_alpha": false,
+  "typography": {
+    "display": "Instrument Serif",
+    "sans": "Inter",
+    "mono": "IBM Plex Mono",
+    "font_source": "@remotion/google-fonts"
+  },
+  "motion_personality": {
+    "reveal_frames": 10,
+    "reveal_travel_px": 12,
+    "cubic_bezier": [0.22, 1.0, 0.36, 1.0],
+    "overshoot": false,
+    "wipe_frames": 18,
+    "camera_mode": "locked_screen_space"
+  },
+  "banned_fonts": ["segoe ui", "bahnschrift", "arial", "helvetica", "comic sans"],
+  "banned_components": ["SpatialStage", "LightSweep", "WhipPanCurtain", "Y2KAbstractField"],
+  "embedded_media_waivers": [
+    { "beat": 1, "start_sec": 0.0, "end_sec": 4.0, "region_norm": [0.08, 0.14, 0.84, 0.72], "reason": "Quoted prior v2 footage" },
+    { "beat": 2, "start_sec": 4.0, "end_sec": 9.5, "region_norm": [0.06, 0.18, 0.88, 0.64], "reason": "Quoted 11.80s v2 frame" },
+    { "beat": 5, "start_sec": 22.5, "end_sec": 26.2, "region_norm": [0.08, 0.14, 0.84, 0.72], "reason": "Quoted v2 frame with REVISE stamp" }
+  ]
+}

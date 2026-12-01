@@ -1,4 +1,6 @@
-# Video Studio v2.2 — Complete Architecture & Engineering Reference
+# Video Studio v3.1 — Complete Architecture & Creative Accountability Reference
+
+> **Evolution:** `v1.0` Production infrastructure → `v2.0` Creative intelligence → `v3.0` Human-like craftsmanship (neural voice, music bank, Are.na moodboards, transition strips) → **`v3.1` Creative accountability** (`style_system.json` → `style.ts` + syntax-aware TypeScript AST TSX lint, pixel-level per-beat luma & accent-% QA with `embedded_media_waivers`, genuinely blinded 20-pt binary Creative Critic, `AUTONOMOUS_MODE` vs `SUPERVISED_MODE`, and `pytest` gate suite).
 
 > **Local-First, Zero-Cost Autonomous Film, Documentary & Commercial Studio**
 > Engineered around one non-negotiable standard: **films people genuinely want to keep watching**, indistinguishable from a talented human filmmaker — backed by an **Independent Multimodal Creative Critic**, a **Master Craft Bible**, **4K RTX Vulkan neural upscaling**, **5-bus silence-first linear mastering**, and **independent 16:9 & 9:16 production engines**.
